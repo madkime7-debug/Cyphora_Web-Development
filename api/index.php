@@ -24,6 +24,7 @@ if (is_dir($file)) {
 // Coba eksekusi file
 if (file_exists($file) && is_file($file)) {
     if (pathinfo($file, PATHINFO_EXTENSION) === 'php') {
+        chdir(dirname($file)); // Sesuaikan working directory dengan folder file target
         require $file;
     } else {
         // Fallback untuk file statis jika lolos dari routes Vercel
@@ -35,6 +36,7 @@ if (file_exists($file) && is_file($file)) {
     // Coba tambahkan .php untuk mendukung Clean URLs (misal /login jadi /login.php)
     $filePhp = $file . '.php';
     if (file_exists($filePhp) && is_file($filePhp)) {
+        chdir(dirname($filePhp)); // Sesuaikan working directory
         require $filePhp;
     } else {
         http_response_code(404);
