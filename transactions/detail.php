@@ -51,10 +51,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['action'])) {
             $allowed = ['jpg', 'jpeg', 'png', 'webp', 'pdf'];
             $ext = strtolower(pathinfo($_FILES['bukti_transfer']['name'], PATHINFO_EXTENSION));
             if (in_array($ext, $allowed) && $_FILES['bukti_transfer']['size'] <= 5 * 1024 * 1024) {
-                $dir = '../uploads/payments/';
-                if (!is_dir($dir)) mkdir($dir, 0777, true);
-                $bukti_file = 'pay_' . time() . '_' . uniqid() . '.' . $ext;
-                move_uploaded_file($_FILES['bukti_transfer']['tmp_name'], $dir . $bukti_file);
+                // Gunakan Cloud API untuk Vercel Compatibility
+                $cloud_url = upload_image_to_cloud($_FILES['bukti_transfer']['tmp_name'], $_FILES['bukti_transfer']['name']);
+                if ($cloud_url) {
+                    $bukti_file = $cloud_url;
+                } else {
+                    $error = "Gagal mengunggah bukti transfer ke cloud.";
+                }
             } else {
                 $error = "Format file bukti tidak didukung atau ukuran melebihi 5MB.";
             }
@@ -156,10 +159,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['action'])) {
             $allowed = ['jpg', 'jpeg', 'png', 'webp', 'pdf'];
             $ext = strtolower(pathinfo($_FILES['bukti_foto']['name'], PATHINFO_EXTENSION));
             if (in_array($ext, $allowed) && $_FILES['bukti_foto']['size'] <= 5 * 1024 * 1024) {
-                $dir = '../uploads/reports/';
-                if (!is_dir($dir)) mkdir($dir, 0777, true);
-                $bukti_foto = 'rep_' . $trx_id . '_' . time() . '.' . $ext;
-                move_uploaded_file($_FILES['bukti_foto']['tmp_name'], $dir . $bukti_foto);
+                $cloud_url = upload_image_to_cloud($_FILES['bukti_foto']['tmp_name'], $_FILES['bukti_foto']['name']);
+                if ($cloud_url) {
+                    $bukti_foto = $cloud_url;
+                }
             }
         }
 
@@ -193,10 +196,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['action'])) {
             $allowed = ['jpg', 'jpeg', 'png', 'webp', 'pdf'];
             $ext = strtolower(pathinfo($_FILES['bukti_terlapor']['name'], PATHINFO_EXTENSION));
             if (in_array($ext, $allowed) && $_FILES['bukti_terlapor']['size'] <= 5 * 1024 * 1024) {
-                $dir = '../uploads/reports/';
-                if (!is_dir($dir)) mkdir($dir, 0777, true);
-                $bukti_terlapor = 'appeal_' . $report_id . '_' . time() . '.' . $ext;
-                move_uploaded_file($_FILES['bukti_terlapor']['tmp_name'], $dir . $bukti_terlapor);
+                $cloud_url = upload_image_to_cloud($_FILES['bukti_terlapor']['tmp_name'], $_FILES['bukti_terlapor']['name']);
+                if ($cloud_url) {
+                    $bukti_terlapor = $cloud_url;
+                }
             }
         }
 
@@ -223,10 +226,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['action'])) {
             $allowed = ['jpg', 'jpeg', 'png', 'webp', 'pdf'];
             $ext = strtolower(pathinfo($_FILES['lampiran']['name'], PATHINFO_EXTENSION));
             if (in_array($ext, $allowed) && $_FILES['lampiran']['size'] <= 5 * 1024 * 1024) {
-                $dir = '../uploads/reports/';
-                if (!is_dir($dir)) mkdir($dir, 0777, true);
-                $lampiran = 'msg_' . time() . '.' . $ext;
-                move_uploaded_file($_FILES['lampiran']['tmp_name'], $dir . $lampiran);
+                $cloud_url = upload_image_to_cloud($_FILES['lampiran']['tmp_name'], $_FILES['lampiran']['name']);
+                if ($cloud_url) {
+                    $lampiran = $cloud_url;
+                }
             }
         }
 

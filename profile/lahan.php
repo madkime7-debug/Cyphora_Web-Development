@@ -34,10 +34,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $allowed = ['jpg', 'jpeg', 'png', 'webp'];
             $ext = strtolower(pathinfo($_FILES['foto_lahan']['name'], PATHINFO_EXTENSION));
             if (in_array($ext, $allowed) && $_FILES['foto_lahan']['size'] <= 5 * 1024 * 1024) {
-                $dir = '../uploads/farmlands/';
-                if (!is_dir($dir)) mkdir($dir, 0777, true);
-                $foto_lahan = 'lahan_' . time() . '_' . uniqid() . '.' . $ext;
-                move_uploaded_file($_FILES['foto_lahan']['tmp_name'], $dir . $foto_lahan);
+                // Gunakan Cloud API untuk Vercel Compatibility
+                $cloud_url = upload_image_to_cloud($_FILES['foto_lahan']['tmp_name'], $_FILES['foto_lahan']['name']);
+                if ($cloud_url) {
+                    $foto_lahan = $cloud_url;
+                }
             }
         }
 
@@ -76,10 +77,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $allowed = ['jpg', 'jpeg', 'png', 'webp'];
                 $ext = strtolower(pathinfo($_FILES['foto_lahan']['name'], PATHINFO_EXTENSION));
                 if (in_array($ext, $allowed) && $_FILES['foto_lahan']['size'] <= 5 * 1024 * 1024) {
-                    $dir = '../uploads/farmlands/';
-                    if (!is_dir($dir)) mkdir($dir, 0777, true);
-                    $foto_lahan = 'lahan_' . time() . '_' . uniqid() . '.' . $ext;
-                    move_uploaded_file($_FILES['foto_lahan']['tmp_name'], $dir . $foto_lahan);
+                    // Gunakan Cloud API untuk Vercel Compatibility
+                    $cloud_url = upload_image_to_cloud($_FILES['foto_lahan']['tmp_name'], $_FILES['foto_lahan']['name']);
+                    if ($cloud_url) {
+                        $foto_lahan = $cloud_url;
+                    }
                 }
             }
 

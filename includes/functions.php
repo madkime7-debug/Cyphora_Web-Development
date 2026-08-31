@@ -51,6 +51,9 @@ function display_flash_message() {
 }
 
 function get_user_avatar_url($foto_profil, $role = 'pembeli', $nama = '') {
+    if (!empty($foto_profil) && (strpos($foto_profil, 'http://') === 0 || strpos($foto_profil, 'https://') === 0)) {
+        return $foto_profil;
+    }
     if (!empty($foto_profil) && file_exists(__DIR__ . '/../uploads/profiles/' . $foto_profil)) {
         return '/jodohtani/uploads/profiles/' . $foto_profil;
     }
@@ -66,6 +69,9 @@ function get_user_avatar_url($foto_profil, $role = 'pembeli', $nama = '') {
 }
 
 function get_product_image_url($foto, $nama_produk = '') {
+    if (!empty($foto) && (strpos($foto, 'http://') === 0 || strpos($foto, 'https://') === 0)) {
+        return $foto;
+    }
     if (!empty($foto) && file_exists(__DIR__ . '/../uploads/products/' . $foto)) {
         return '/jodohtani/uploads/products/' . $foto;
     }
@@ -97,6 +103,9 @@ function get_product_image_url($foto, $nama_produk = '') {
 }
 
 function get_farmland_image_url($foto) {
+    if (!empty($foto) && (strpos($foto, 'http://') === 0 || strpos($foto, 'https://') === 0)) {
+        return $foto;
+    }
     if (!empty($foto) && file_exists(__DIR__ . '/../uploads/farmlands/' . $foto)) {
         return '/jodohtani/uploads/farmlands/' . $foto;
     }
@@ -279,5 +288,42 @@ function process_expired_auctions($pdo) {
     } catch (Exception $e) {
         error_log("Error in process_expired_auctions: " . $e->getMessage());
     }
+}
+
+/**
+ * Upload gambar ke Cloud API (Catbox.moe)
+ * Mengatasi limitasi Vercel Read-Only File System
+ */
+function upload_image_to_cloud($tmp_name, $original_name) {
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, "https://catbox.moe/user/api.php");
+    curl_setopt($ch, CURLOPT_POST, true);
+    
+    // Fallback safe curl file
+    if (class_exists('CURLFile')) {
+        $cfile = new CURLFile($tmp_name, mime_content_type($tmp_name), $original_name);
+    } else {
+        $cfile = '@' . realpath($tmp_name) . ';filename=' . $original_name . ';type=' . mime_content_type($tmp_name);
+    }
+    
+    $post = array(
+        'reqtype' => 'fileupload',
+        'fileToUpload' => $cfile
+    );
+    
+    curl_setopt($ch, CURLOPT_POSTFIELDS, $post);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 15);
+    
+    $response = curl_exec($ch);
+    $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    
+    if ($http_code == 200 && filter_var(trim($response), FILTER_VALIDATE_URL)) {
+        return trim($response);
+    }
+    
+    return false;
 }
 ?>

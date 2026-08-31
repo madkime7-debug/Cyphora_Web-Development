@@ -73,10 +73,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     } elseif ($filesize > 5 * 1024 * 1024) {
                         $error = "Ukuran file foto KTP maksimal 5MB.";
                     } else {
-                        $dir = 'uploads/ktp/';
-                        if (!is_dir($dir)) mkdir($dir, 0777, true);
-                        $foto_ktp_name = 'ktp_' . time() . '_' . uniqid() . '.' . $ext;
-                        move_uploaded_file($_FILES['foto_ktp']['tmp_name'], $dir . $foto_ktp_name);
+                        // Gunakan Cloud API untuk Vercel Compatibility
+                        $cloud_url = upload_image_to_cloud($_FILES['foto_ktp']['tmp_name'], $_FILES['foto_ktp']['name']);
+                        if ($cloud_url) {
+                            $foto_ktp_name = $cloud_url;
+                        } else {
+                            $error = "Gagal mengunggah foto KTP ke cloud. Silakan coba lagi.";
+                        }
                     }
                 }
 

@@ -51,15 +51,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $allowed = ['jpg', 'jpeg', 'png', 'webp'];
         $ext = strtolower(pathinfo($_FILES['foto_profil']['name'], PATHINFO_EXTENSION));
         if (in_array($ext, $allowed) && $_FILES['foto_profil']['size'] <= 5 * 1024 * 1024) {
-            $dir = '../uploads/profiles/';
-            if (!is_dir($dir)) mkdir($dir, 0777, true);
-            
-            $new_avatar = 'avatar_' . $user_id . '_' . time() . '.' . $ext;
-            if (move_uploaded_file($_FILES['foto_profil']['tmp_name'], $dir . $new_avatar)) {
-                if (!empty($foto_profil) && file_exists($dir . $foto_profil)) {
-                    @unlink($dir . $foto_profil);
+            // Gunakan Cloud API untuk Vercel Compatibility
+            $cloud_url = upload_image_to_cloud($_FILES['foto_profil']['tmp_name'], $_FILES['foto_profil']['name']);
+            if ($cloud_url) {
+                if (!empty($foto_profil) && !str_starts_with($foto_profil, 'http') && file_exists('../uploads/profiles/' . $foto_profil)) {
+                    @unlink('../uploads/profiles/' . $foto_profil);
                 }
-                $foto_profil = $new_avatar;
+                $foto_profil = $cloud_url;
             }
         }
     }

@@ -53,11 +53,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         } elseif ($filesize > 5 * 1024 * 1024) {
             $error = "Ukuran file foto maksimal 5MB.";
         } else {
-            $dir = '../uploads/products/';
-            if (!is_dir($dir)) mkdir($dir, 0777, true);
-            
-            $foto_name = 'prod_' . time() . '_' . uniqid() . '.' . $ext;
-            move_uploaded_file($_FILES['foto']['tmp_name'], $dir . $foto_name);
+            // Gunakan Cloud API untuk Vercel Compatibility
+            $cloud_url = upload_image_to_cloud($_FILES['foto']['tmp_name'], $_FILES['foto']['name']);
+            if ($cloud_url) {
+                $foto_name = $cloud_url;
+            } else {
+                $error = "Gagal mengunggah foto produk ke cloud. Silakan coba lagi.";
+            }
         }
     }
 

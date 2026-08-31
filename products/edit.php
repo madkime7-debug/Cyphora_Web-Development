@@ -55,15 +55,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         if (!in_array($ext, $allowed)) {
             $error = "Format file foto tidak didukung.";
         } else {
-            $dir = '../uploads/products/';
-            if (!is_dir($dir)) mkdir($dir, 0777, true);
-            
-            $new_foto_name = 'prod_' . time() . '_' . uniqid() . '.' . $ext;
-            if (move_uploaded_file($_FILES['foto']['tmp_name'], $dir . $new_foto_name)) {
-                if ($foto_name && file_exists($dir . $foto_name)) {
-                    @unlink($dir . $foto_name);
+            // Gunakan Cloud API untuk Vercel Compatibility
+            $cloud_url = upload_image_to_cloud($_FILES['foto']['tmp_name'], $_FILES['foto']['name']);
+            if ($cloud_url) {
+                // Hapus foto lokal lama jika ada
+                if ($foto_name && !str_starts_with($foto_name, 'http') && file_exists('../uploads/products/' . $foto_name)) {
+                    @unlink('../uploads/products/' . $foto_name);
                 }
-                $foto_name = $new_foto_name;
+                $foto_name = $cloud_url;
+            } else {
+                $error = "Gagal mengunggah foto produk ke cloud.";
             }
         }
     }
