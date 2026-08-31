@@ -1,0 +1,2046 @@
+/* ==========================================================================
+   Jodohtani (Tani Mart) - High-Performance Design System 2026
+   Optimized for 60 FPS Mobile, Tablet & Desktop Performance
+   ========================================================================== */
+
+:root {
+    /* Brand Forest Green Palette */
+    --forest-main: #133826;
+    --forest-dark: #0c2619;
+    --forest-light: #1c4e36;
+    --forest-hover: #0e2b1d;
+
+    /* Primary Emerald */
+    --primary: #059669;
+    --primary-hover: #047857;
+    --primary-light: #ecfdf5;
+    --primary-border: #a7f3d0;
+    --primary-glow: rgba(16, 185, 129, 0.2);
+
+    /* Amber / Warm Ochre */
+    --amber-main: #b45309;
+    --amber-hover: #92400e;
+    --amber-light: #fef3c7;
+    --amber-border: #fde68a;
+
+    /* Urgent / Danger Red */
+    --danger-main: #ef4444;
+    --danger-dark: #dc2626;
+    --danger-light: #fee2e2;
+    --danger-border: #fca5a5;
+
+    /* Neutral & Backgrounds */
+    --bg-body: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f1f5f9;
+    --bg-muted: #e2e8f0;
+
+    /* Borders */
+    --border-subtle: #e2e8f0;
+    --border-medium: #cbd5e1;
+    --border-focus: #10b981;
+
+    /* Typography Colors */
+    --text-heading: #0f172a;
+    --text-body: #334155;
+    --text-muted: #64748b;
+    --text-light: #94a3b8;
+
+    /* Radius Tokens */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-full: 9999px;
+
+    /* High Performance Shadow Tokens */
+    --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow-float: 0 8px 20px -4px rgba(0, 0, 0, 0.08);
+    --shadow-modal: 0 16px 32px -4px rgba(0, 0, 0, 0.12);
+
+    /* Animation & Transition Tokens */
+    --ease-out-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-bounce-subtle: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --duration-fast: 150ms;
+    --duration-normal: 250ms;
+    --duration-slow: 400ms;
+    --duration-reveal: 600ms;
+}
+
+/* ==========================================================================
+   GLOBAL PERFORMANCE & BASE ELEMENTS
+   ========================================================================== */
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* Touch optimization to eliminate 300ms tap delay */
+a, button, input, select, textarea, .btn, .sidebar-menu-link, .card-figma, .urgent-auction-card, .auction-card-figma, .product-card {
+    touch-action: manipulation;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-body);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+}
+
+main {
+    flex: 1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-heading);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color 0.15s ease, opacity 0.15s ease;
+}
+a:hover {
+    color: var(--primary-hover);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.logo-text {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #0c2619 !important;
+}
+
+/* ==========================================================================
+   APP SHELL: SIDEBAR & TOPBAR (FIGMA LAYOUT)
+   ========================================================================== */
+
+/* Top Navigation Bar — Solid Green */
+.app-topbar {
+    background: #065F46;
+    border-bottom: none;
+    padding: 0.85rem 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    box-shadow: 0 2px 12px rgba(6, 95, 70, 0.3);
+}
+
+.topbar-search-box {
+    position: relative;
+    max-width: 420px;
+    width: 100%;
+}
+
+.topbar-search-input {
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 1rem 0.6rem 2.4rem;
+    font-size: 0.88rem;
+    color: #ffffff;
+    width: 100%;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.topbar-search-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.topbar-search-input:focus {
+    background-color: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+    outline: none;
+    color: #ffffff;
+}
+
+.topbar-search-icon {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.88rem;
+    pointer-events: none;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.topbar-btn-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    position: relative;
+}
+
+.topbar-btn-icon:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.topbar-badge-dot {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 8px;
+    height: 8px;
+    background-color: #fbbf24;
+    border-radius: 50%;
+    border: 2px solid rgba(6, 95, 70, 0.7);
+}
+
+.topbar-avatar-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+   LANDING PAGE GRADIENT NAVBAR
+   ========================================================================== */
+
+.landing-navbar {
+    background: linear-gradient(90deg, #065F46 0%, #0D9488 55%, #06B6D4 100%);
+    padding: 0.85rem 1.75rem;
+    border-radius: 0.75rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 20px rgba(6, 95, 70, 0.30), 0 1px 4px rgba(6, 182, 212, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle animated shimmer on the gradient navbar */
+.landing-navbar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.08) 50%, transparent 70%);
+    background-size: 250% 100%;
+    animation: navbarShimmer 4s infinite linear;
+    pointer-events: none;
+    border-radius: inherit;
+}
+
+@keyframes navbarShimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -100% 0; }
+}
+
+/* Button overrides inside gradient navbar */
+.landing-navbar .btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.6);
+    color: #ffffff;
+    backdrop-filter: blur(4px);
+    transition: all 0.2s ease;
+}
+
+.landing-navbar .btn-outline-light:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: #ffffff;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.landing-navbar .btn-warning {
+    border: none;
+    box-shadow: 0 2px 8px rgba(251, 191, 36, 0.45);
+    transition: all 0.2s ease;
+}
+
+.landing-navbar .btn-warning:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(251, 191, 36, 0.55);
+}
+
+/* Sidebar Desktop */
+/* Sidebar Desktop — Solid Green */
+.modern-sidebar {
+    background: #065F46;
+    border-right: none;
+    min-height: 100vh;
+    padding: 1.5rem 1rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: 4px 0 20px rgba(6, 95, 70, 0.25);
+}
+
+.sidebar-brand-wrapper {
+    margin-bottom: 1.5rem;
+    padding: 0 0.25rem;
+}
+
+/* Branded pill container — stands out clearly on green background */
+.sidebar-brand-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 0.75rem;
+    padding: 0.7rem 0.9rem;
+    gap: 0.5rem;
+}
+
+.sidebar-brand-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+}
+
+.brand-emblem-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--forest-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.brand-title-main {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.1;
+    display: block;
+}
+
+.brand-subtitle-role {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.65);
+    letter-spacing: 0.02em;
+    display: block;
+    margin-top: 2px;
+}
+
+.sidebar-menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.sidebar-menu-link {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.65rem 0.95rem;
+    border-radius: var(--radius-sm);
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    text-decoration: none;
+}
+
+.sidebar-menu-link .nav-icon {
+    font-size: 1rem;
+    width: 20px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.65);
+    transition: color 0.15s ease;
+}
+
+.sidebar-menu-link:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+.sidebar-menu-link:hover .nav-icon {
+    color: #ffffff;
+}
+
+.sidebar-menu-link.active {
+    background-color: rgba(255, 255, 255, 0.22);
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.sidebar-menu-link.active .nav-icon {
+    color: #ffffff !important;
+}
+
+.sidebar-footer-box {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-sidebar-cta {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 0.65rem 1rem;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-sidebar-cta:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* Mobile & Tablet Topbar */
+.mobile-topbar {
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    height: 60px;
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    transform: translateZ(0);
+}
+
+/* Offcanvas Drawer Smooth Hardware Acceleration */
+.offcanvas.modern-sidebar {
+    transform: translate3d(-100%, 0, 0);
+    will-change: transform;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.offcanvas.show {
+    transform: translate3d(0, 0, 0) !important;
+}
+
+/* ==========================================================================
+   CARDS, METRICS & WIDGETS (FIGMA DESIGN)
+   ========================================================================== */
+
+.card-figma {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-subtle);
+    padding: 1.5rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transform: translateZ(0);
+}
+
+.card-figma:hover {
+    border-color: var(--border-medium);
+    box-shadow: var(--shadow-card);
+}
+
+.card-figma-forest {
+    background: var(--forest-main);
+    color: #ffffff;
+    border: 1px solid var(--forest-light);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transform: translateZ(0);
+}
+
+.metric-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.metric-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.metric-card-forest .metric-title {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.metric-icon-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    background: var(--bg-subtle);
+    color: var(--forest-main);
+}
+
+.metric-icon-circle-amber {
+    background: var(--amber-light);
+    color: var(--amber-main);
+}
+
+.metric-icon-circle-emerald {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.metric-value-huge {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--text-heading);
+    line-height: 1.2;
+    margin-bottom: 0.35rem;
+    letter-spacing: -0.03em;
+}
+
+.metric-card-forest .metric-value-huge {
+    color: #ffffff;
+}
+
+.metric-trend-sub {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin: 0;
+}
+
+.metric-trend-danger {
+    color: var(--danger-main);
+}
+
+.metric-card-forest .metric-trend-sub {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* ==========================================================================
+   BUTTONS (FIGMA DESIGN)
+   ========================================================================== */
+
+.btn-forest {
+    background-color: var(--forest-main);
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: var(--radius-sm);
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.btn-forest:hover {
+    background-color: var(--forest-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(19, 56, 38, 0.25);
+}
+
+.btn-outline-forest {
+    background-color: transparent;
+    color: var(--forest-main) !important;
+    border: 1px solid var(--forest-main);
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-outline-forest:hover {
+    background-color: var(--forest-main);
+    color: #ffffff !important;
+}
+
+.btn-amber-role {
+    background-color: transparent;
+    color: var(--amber-main) !important;
+    border: 1px solid var(--amber-main);
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-amber-role:hover {
+    background-color: var(--amber-main);
+    color: #ffffff !important;
+}
+
+/* ==========================================================================
+   LANDING HERO & FOOTER
+   ========================================================================== */
+
+.hero-section {
+    background: linear-gradient(160deg, #054035 0%, #065F46 30%, #0D9488 70%, #0891b2 100%), url('../images/hero-bg.jpg') center/cover no-repeat;
+    background-blend-mode: overlay;
+    color: #ffffff;
+    position: relative;
+    padding-top: 0;
+    padding-bottom: 4rem;
+}
+
+.hero-title {
+    font-size: 2.75rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    margin-bottom: 1.25rem;
+}
+
+.hero-subtitle {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 600px;
+    margin-bottom: 2rem;
+}
+
+footer {
+    background-color: var(--forest-dark);
+    color: #ffffff;
+    padding: 4rem 0 2rem;
+}
+
+footer a {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+footer a:hover {
+    color: #ffffff;
+}
+
+.bg-primary-dark {
+    background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-main) 100%) !important;
+}
+
+.btn-secondary-custom {
+    background-color: #f59e0b;
+    color: #0f172a !important;
+    border: 1px solid #d97706;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary-custom:hover {
+    background-color: #d97706;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(217, 119, 6, 0.3) !important;
+}
+
+.btn-primary-custom {
+    background-color: var(--primary);
+    color: #ffffff !important;
+    border: 1px solid var(--primary-hover);
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.btn-primary-custom:hover {
+    background-color: var(--primary-hover);
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(5, 150, 105, 0.3) !important;
+}
+
+/* ==========================================================================
+   CATEGORY CARDS WITH HOVER ANIMATION
+   ========================================================================== */
+
+.cat-card {
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-subtle);
+    transition: transform 0.25s var(--ease-out-smooth), box-shadow 0.25s var(--ease-out-smooth), border-color 0.25s ease;
+}
+
+.cat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-float);
+    border-color: var(--primary-border);
+}
+
+.cat-icon-wrapper {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    background-color: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    transition: transform 0.3s var(--ease-bounce-subtle), background-color 0.2s ease, color 0.2s ease;
+}
+
+.cat-card:hover .cat-icon-wrapper {
+    transform: scale(1.15) rotate(5deg);
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+.card-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+}
+
+.badge-active {
+    background: var(--forest-main);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-full);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* ==========================================================================
+   AUCTION & COMMODITY CARDS (HIGH-PERFORMANCE RENDERING)
+   ========================================================================== */
+
+.urgent-auction-card,
+.auction-card-figma,
+.product-card,
+.hero-match-card-figma {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 320px;
+}
+
+.urgent-auction-card {
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    box-shadow: var(--shadow-subtle);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transform: translateZ(0);
+}
+
+.urgent-auction-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-float);
+    border-color: var(--primary-border);
+}
+
+.urgent-card-img-wrap {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    background-color: var(--bg-subtle);
+}
+
+.urgent-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+    will-change: transform;
+}
+
+.urgent-auction-card:hover .urgent-card-img {
+    transform: scale(1.03);
+}
+
+.urgent-badge-countdown {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--danger-main);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.75rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+    letter-spacing: 0.04em;
+}
+
+.category-chip-amber {
+    background: #fde68a;
+    color: #92400e;
+    font-weight: 800;
+    font-size: 0.68rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: inline-block;
+}
+
+.category-chip-green {
+    background: #d1fae5;
+    color: #065f46;
+    font-weight: 800;
+    font-size: 0.68rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: inline-block;
+}
+
+/* Active Auction Grid Card */
+.auction-card-figma {
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    box-shadow: var(--shadow-subtle);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transform: translateZ(0);
+}
+
+.auction-card-figma:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-float);
+    border-color: var(--primary-border);
+}
+
+.auction-img-top {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    background-color: var(--bg-subtle);
+}
+
+.product-card {
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+    box-shadow: var(--shadow-subtle);
+    display: flex;
+    flex-direction: column;
+    transform: translateZ(0);
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-float);
+}
+
+.product-img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background-color: var(--bg-subtle);
+}
+
+.badge-status-aktif {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--forest-main);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.tag-spec-pill {
+    background: var(--bg-subtle);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   DETAIL LELANG SPEC GRID & BIDDING CARD
+   ========================================================================== */
+
+.spec-grid-box {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    text-align: left;
+}
+
+.spec-grid-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+    display: block;
+}
+
+.spec-grid-val {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text-heading);
+    margin: 0;
+}
+
+.bidding-box-figma {
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+    transform: translateZ(0);
+}
+
+.countdown-digits-huge {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--text-heading);
+    letter-spacing: -0.03em;
+}
+
+.countdown-digits-unit {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin: 0 0.35rem;
+}
+
+/* ==========================================================================
+   AUTH SCREENS (LOGIN & REGISTER FIGMA SPLIT)
+   ========================================================================== */
+
+.auth-figma-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: stretch;
+    background: #ffffff;
+    padding: 0;
+    position: relative;
+}
+
+.auth-figma-page::before {
+    display: none;
+}
+
+.auth-figma-container {
+    width: 100vw;
+    display: flex;
+    min-height: 100vh;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+.auth-figma-side-left {
+    flex: 1 1 50%;
+    position: relative;
+    overflow: hidden;
+    /* Default for login: image on left */
+    background: url('../images/login-bg.jpg?v=2') center/cover no-repeat;
+}
+
+/* Gradient overlay for the bottom-left corner */
+.auth-figma-side-left::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    background: linear-gradient(to top right, rgba(6, 36, 22, 0.9) 0%, rgba(6, 36, 22, 0) 60%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.auth-figma-side-right {
+    flex: 1 1 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #ffffff;
+    padding: 3rem 10%;
+    overflow-y: auto;
+}
+
+/* Modifier for Register Page (Form on Left, Image on Right) */
+.auth-figma-page.register-page .auth-figma-container {
+    flex-direction: row-reverse;
+}
+
+.auth-figma-page.register-page .auth-figma-side-left {
+    background: url('../images/register-bg.jpg?v=1') center/cover no-repeat;
+}
+
+/* White gradient overlay for the left side of the register image to blend with the form */
+.auth-figma-page.register-page .auth-figma-side-left::before {
+    bottom: 0;
+    left: 0;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.input-with-icon-wrap {
+    position: relative;
+}
+
+.input-with-icon-wrap .input-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    pointer-events: none;
+}
+
+.input-with-icon-wrap .form-control {
+    padding-left: 2.6rem;
+    padding-right: 2.6rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    font-size: 0.9rem;
+    height: 44px;
+    color: var(--text-heading);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input-with-icon-wrap .form-control:focus {
+    border-color: var(--forest-main);
+    box-shadow: 0 0 0 3px rgba(19, 56, 38, 0.15);
+}
+
+.btn-eye-toggle {
+    position: absolute;
+    right: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0.25rem;
+}
+
+/* ==========================================================================
+   SMART MATCHING (HERO MATCH CARD & PREFERENCE BANNER)
+   ========================================================================== */
+
+.preference-banner-box {
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow-subtle);
+    margin-bottom: 1.5rem;
+    transform: translateZ(0);
+}
+
+.hero-match-card-figma {
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    transform: translateZ(0);
+}
+
+.match-score-badge-circle {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 4px solid #10b981;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--forest-main);
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   TABLES & BADGES (TOUCH-FRIENDLY & FRICTIONLESS SCROLLING)
+   ========================================================================== */
+
+.table-responsive {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    border-radius: var(--radius-md);
+}
+
+.table-custom,
+.table-figma {
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: collapse;
+    vertical-align: middle;
+}
+
+.table-custom th,
+.table-figma th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.95rem 1.25rem;
+    border-bottom: 2px solid #e2e8f0;
+    border-top: none;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.table-custom td,
+.table-figma td {
+    padding: 1rem 1.25rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.88rem;
+    color: #334155;
+    background-color: #ffffff;
+}
+
+.table-custom tbody tr,
+.table-figma tbody tr {
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.table-custom tbody tr:hover,
+.table-figma tbody tr:hover {
+    background-color: #f8fafc !important;
+}
+
+.table-custom tbody tr:hover td,
+.table-figma tbody tr:hover td {
+    background-color: #f8fafc !important;
+}
+
+.table-custom tr:last-child td,
+.table-figma tr:last-child td {
+    border-bottom: none;
+}
+
+/* Badge Status Styles for System & Transactions */
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    border-radius: var(--radius-full);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+.badge-status-completed,
+.badge-status-verified,
+.badge-status-active {
+    background-color: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+}
+
+.badge-status-waiting,
+.badge-status-pending {
+    background-color: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fde68a;
+}
+
+.badge-status-rejected,
+.badge-status-disputed,
+.badge-status-cancelled {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+}
+
+.badge-status-shipping,
+.badge-status-process {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #7dd3fc;
+}
+
+.badge-lead-memimpin {
+    background: #10b981;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.7rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-full);
+    letter-spacing: 0.04em;
+}
+
+.badge-outbid-terkalahkan {
+    background: #fca5a5;
+    color: #991b1b;
+    font-weight: 800;
+    font-size: 0.7rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-full);
+    letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   COMPREHENSIVE RESPONSIVE DESIGN (SMARTPHONE & TABLET ADAPTATION)
+   ========================================================================== */
+
+/* 1. TABLET SCREENS (<= 991.98px) */
+@media (max-width: 991.98px) {
+    /* Tablet Auth Layout */
+    .auth-figma-page {
+        align-items: center;
+        padding: 2rem 1.5rem;
+    }
+
+    .auth-figma-page.login-page {
+        background: #0a2518 url('../images/login-bg.jpg?v=2') center/cover no-repeat;
+        background-blend-mode: normal;
+    }
+
+    .auth-figma-page.register-page {
+        background: #0a2518 url('../images/register-bg.jpg?v=1') center/cover no-repeat;
+        background-blend-mode: normal;
+    }
+    
+    .auth-figma-page::before {
+        display: none !important;
+    }
+
+    .auth-figma-container {
+        flex-direction: column;
+        border-radius: 16px;
+        margin: 0 auto;
+        min-height: auto;
+        width: 100%;
+        max-width: 480px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    }
+
+    .auth-figma-side-left {
+        display: none !important;
+    }
+
+    .auth-figma-side-right {
+        padding: 2.5rem 2rem;
+        border-radius: 16px;
+        flex: none;
+        width: 100%;
+    }
+
+    /* Hero Match Card */
+    .hero-match-card-figma .row {
+        flex-direction: column;
+    }
+    .hero-match-card-figma .col-lg-5 {
+        min-height: 220px !important;
+        max-height: 260px;
+    }
+
+    .bidding-box-figma {
+        position: static !important;
+        margin-top: 1rem;
+    }
+
+    /* Main Content on Tablet */
+    main.col-lg-10 {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 1.25rem !important;
+        padding-right: 1.25rem !important;
+    }
+
+    /* Mobile / Tablet Topbar */
+    .mobile-topbar {
+        height: 60px;
+    }
+
+    .metric-value-huge {
+        font-size: 1.6rem;
+    }
+}
+
+/* 2. SMARTPHONE SCREENS (<= 767.98px) */
+@media (max-width: 767.98px) {
+    body {
+        font-size: 0.9rem;
+    }
+
+    h1, .h1 {
+        font-size: 1.45rem !important;
+    }
+    h2, .h2 {
+        font-size: 1.25rem !important;
+    }
+    h3, .h3 {
+        font-size: 1.1rem !important;
+    }
+
+    /* Fluid Card Padding */
+    .card-figma {
+        padding: 1.15rem 1rem !important;
+        border-radius: 14px !important;
+        margin-bottom: 1rem !important;
+    }
+
+    .mobile-topbar {
+        height: 56px;
+        background: #ffffff;
+        border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* Countdown Digits Scaling on Mobile */
+    .countdown-digits-huge {
+        font-size: 1.95rem !important;
+        letter-spacing: -0.03em;
+    }
+    .countdown-digits-unit {
+        font-size: 0.82rem !important;
+        margin-right: 0.35rem !important;
+        margin-left: 0.1rem !important;
+    }
+
+    /* Metric Cards Grid */
+    .metric-value-huge {
+        font-size: 1.45rem !important;
+    }
+
+    /* Tables Touch Optimization */
+    .table-responsive {
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-subtle);
+        -webkit-overflow-scrolling: touch;
+        margin-bottom: 1rem;
+    }
+    .table-figma th, .table-figma td {
+        padding: 0.75rem 0.85rem;
+        white-space: nowrap;
+    }
+
+    /* Buttons & Form Controls for Touch (42px min) */
+    .btn, .form-control, .form-select {
+        min-height: 42px;
+    }
+
+    .btn-forest, .btn-primary-custom, .btn-sidebar-cta {
+        padding: 0.65rem 1.15rem;
+        font-size: 0.88rem;
+    }
+
+    /* Interactive Leaflet Maps on Mobile */
+    #mapLahan, #trackingMap, #allFarmlandsMap {
+        height: 240px !important;
+        border-radius: 12px !important;
+    }
+
+    /* Preference Banner Box */
+    .preference-banner-box {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    .preference-banner-box .btn {
+        width: 100%;
+    }
+
+    /* Chart Heights */
+    #priceTrendChart, #platformActivityChart {
+        max-height: 220px !important;
+    }
+}
+
+/* 3. SMALL PHONES (<= 575.98px) — Mobile Login Card Style */
+@media (max-width: 575.98px) {
+
+    /* Full-screen background photo */
+    .auth-figma-page {
+        align-items: center;
+        padding: 1.5rem;
+    }
+    .auth-figma-page::before {
+        background: linear-gradient(
+            to bottom,
+            rgba(6, 20, 12, 0.35) 0%,
+            rgba(6, 20, 12, 0.15) 35%,
+            rgba(6, 20, 12, 0.0) 55%,
+            rgba(0, 0, 0, 0.0) 100%
+        );
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    /* Container fills full width, slides up from bottom */
+    .auth-figma-container {
+        flex-direction: column;
+        border-radius: 16px;
+        margin: 0 auto;
+        min-height: auto;
+        width: 100%;
+        max-width: 400px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    }
+
+    /* Hide the left hero panel completely on mobile */
+    .auth-figma-side-left {
+        display: none !important;
+    }
+    
+    .auth-figma-page::before {
+        display: none !important;
+    }
+
+    /* White card area — the visible login form */
+    .auth-figma-side-right {
+        padding: 2rem 1.5rem;
+        border-radius: 16px;
+        flex: none;
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    /* Drag handle indicator at the top of the card */
+    .auth-figma-side-right::before {
+        display: none;
+    }
+
+
+    .countdown-digits-huge {
+        font-size: 1.65rem !important;
+    }
+
+    .match-score-badge-circle {
+        width: 44px;
+        height: 44px;
+        font-size: 0.95rem;
+    }
+}
+
+/* ==========================================================================
+   MODERN 60-FPS ANIMATION & MICRO-INTERACTION SYSTEM (2026)
+   Smooth, Subtle, High-Performance CSS Transitions & Scroll Animations
+   ========================================================================== */
+
+/* 1. Global Page Entrance & Base Transitions */
+body {
+    animation: pageFadeIn 0.35s var(--ease-out-smooth) forwards;
+}
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0.88;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* 2. Keyframes Library */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) translateZ(0);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) translateZ(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-24px) translateZ(0);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) translateZ(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(24px) translateZ(0);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) translateZ(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.94) translateZ(0);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateZ(0);
+    }
+}
+
+@keyframes livePulseGlow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
+}
+
+@keyframes greenPulseGlow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+}
+
+@keyframes amberPulseGlow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(245, 158, 11, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+    }
+}
+
+@keyframes floatSlow {
+    0%, 100% {
+        transform: translateY(0) translateZ(0);
+    }
+    50% {
+        transform: translateY(-5px) translateZ(0);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+@keyframes rippleEffect {
+    0% {
+        transform: scale(0);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(3.5);
+        opacity: 0;
+    }
+}
+
+@keyframes iconBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+/* 3. Scroll Reveal Engine Classes */
+.reveal-on-scroll,
+[data-animate] {
+    opacity: 0;
+    transform: translateY(22px) translateZ(0);
+    transition: opacity var(--duration-reveal) var(--ease-out-smooth),
+                transform var(--duration-reveal) var(--ease-out-smooth);
+    will-change: opacity, transform;
+}
+
+.reveal-fade-in {
+    transform: none !important;
+}
+
+.reveal-slide-left {
+    transform: translateX(-24px) translateZ(0) !important;
+}
+
+.reveal-slide-right {
+    transform: translateX(24px) translateZ(0) !important;
+}
+
+.reveal-scale {
+    transform: scale(0.93) translateZ(0) !important;
+}
+
+/* State when element becomes visible in viewport */
+.is-revealed,
+.animated {
+    opacity: 1 !important;
+    transform: translateY(0) translateX(0) scale(1) translateZ(0) !important;
+}
+
+/* Stagger Utilities for Grids & Lists */
+.stagger-1 { transition-delay: 0.06s !important; }
+.stagger-2 { transition-delay: 0.12s !important; }
+.stagger-3 { transition-delay: 0.18s !important; }
+.stagger-4 { transition-delay: 0.24s !important; }
+.stagger-5 { transition-delay: 0.30s !important; }
+.stagger-6 { transition-delay: 0.36s !important; }
+
+/* 4. Topbar Scroll Elevation & Blur */
+.app-topbar,
+.mobile-topbar {
+    transition: background-color 0.25s ease, box-shadow 0.25s ease, backdrop-filter 0.25s ease;
+}
+
+.app-topbar.is-scrolled,
+.mobile-topbar.is-scrolled {
+    box-shadow: 0 4px 20px rgba(6, 95, 70, 0.3) !important;
+    background: #054d38 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* 5. Interactive Button Effects & Ripple */
+.btn,
+.btn-forest,
+.btn-primary-custom,
+.btn-secondary-custom,
+.btn-sidebar-cta {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s var(--ease-out-smooth) !important;
+}
+
+.btn:active,
+.btn-forest:active,
+.btn-primary-custom:active,
+.btn-secondary-custom:active,
+.btn-sidebar-cta:active {
+    transform: scale(0.97) !important;
+}
+
+/* Subtle icon nudge on button hover */
+.btn:hover i,
+.btn-forest:hover i,
+.btn-primary-custom:hover i,
+.btn-secondary-custom:hover i,
+.btn-sidebar-cta:hover i {
+    transition: transform 0.2s var(--ease-out-smooth);
+}
+
+.btn:hover .fa-arrow-right,
+.btn:hover .fa-chevron-right,
+.btn:hover .fa-sign-in-alt,
+.btn:hover .fa-paper-plane {
+    transform: translateX(3px);
+}
+
+.btn:hover .fa-gavel {
+    transform: rotate(-15deg);
+}
+
+.btn:hover .fa-search {
+    transform: scale(1.12);
+}
+
+/* Tactile Ripple Wave Effect */
+.btn-ripple-wave {
+    position: absolute;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.35);
+    pointer-events: none;
+    transform: scale(0);
+    animation: rippleEffect 0.55s linear;
+}
+
+.btn-secondary-custom .btn-ripple-wave,
+.btn-warning .btn-ripple-wave {
+    background-color: rgba(0, 0, 0, 0.15);
+}
+
+/* 6. Refined Card & Box Micro-Interactions */
+.card-figma,
+.urgent-auction-card,
+.auction-card-figma,
+.product-card,
+.hero-match-card-figma,
+.bidding-box-figma,
+.spec-grid-box,
+.stat-card-figma {
+    transition: transform 0.25s var(--ease-out-smooth),
+                box-shadow 0.25s var(--ease-out-smooth),
+                border-color 0.25s ease !important;
+}
+
+.card-figma:hover,
+.stat-card-figma:hover,
+.bidding-box-figma:hover {
+    transform: translateY(-3px) translateZ(0);
+    box-shadow: var(--shadow-float);
+}
+
+/* Smooth zoom for images within cards */
+.urgent-card-img-wrap,
+.product-card,
+.auction-card-figma {
+    overflow: hidden;
+}
+
+.urgent-card-img,
+.product-img,
+.auction-img {
+    transition: transform 0.4s var(--ease-out-smooth) !important;
+}
+
+.urgent-auction-card:hover .urgent-card-img,
+.product-card:hover .product-img,
+.auction-card-figma:hover .auction-img {
+    transform: scale(1.04) translateZ(0);
+}
+
+/* 7. Sidebar Links Animation */
+.sidebar-menu-link {
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-out-smooth) !important;
+}
+
+.sidebar-menu-link:hover {
+    transform: translateX(4px) translateZ(0);
+}
+
+.sidebar-menu-link .nav-icon {
+    transition: transform 0.2s var(--ease-bounce-subtle), color 0.2s ease !important;
+}
+
+.sidebar-menu-link:hover .nav-icon {
+    transform: scale(1.18);
+}
+
+/* 8. Table Rows Hover Micro-Lift */
+.table tbody tr {
+    transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(5, 150, 105, 0.04) !important;
+}
+
+/* 9. Badges & Live Status Pulses */
+.urgent-badge-countdown {
+    animation: livePulseGlow 2s infinite ease-in-out;
+}
+
+.badge-status-aktif {
+    animation: greenPulseGlow 2.5s infinite ease-in-out;
+}
+
+.match-score-badge-circle {
+    animation: floatSlow 4s infinite ease-in-out;
+}
+
+/* 10. Form Control Focus Glow */
+.form-control,
+.form-select,
+.topbar-search-input {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15) !important;
+}
+
+.topbar-search-input:focus {
+    border-color: var(--primary) !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12) !important;
+}
+
+/* 11. Alerts Smooth Fade-In */
+.alert {
+    animation: fadeUp 0.3s var(--ease-out-smooth) forwards;
+}
+
+.alert.is-closing {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.25s ease, transform 0.25s ease, max-height 0.25s ease, margin 0.25s ease, padding 0.25s ease;
+}
+
+/* 12. Modal & Dropdown Polish */
+.modal.fade .modal-dialog {
+    transform: scale(0.95) translateY(10px) translateZ(0);
+    transition: transform 0.25s var(--ease-out-smooth);
+}
+
+.modal.show .modal-dialog {
+    transform: scale(1) translateY(0) translateZ(0);
+}
+
+.dropdown-menu {
+    animation: fadeUp 0.2s var(--ease-out-smooth) forwards;
+}
+
+/* 13. Nav Tabs & Role Switcher Transitions */
+.nav-pills .nav-link,
+.role-tab-btn {
+    transition: all 0.2s var(--ease-out-smooth) !important;
+}
+
+.role-tab-btn:hover {
+    transform: translateY(-1px);
+}
+
+/* 14. ACCESSIBILITY & PREFERS-REDUCED-MOTION */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    body {
+        animation: none !important;
+    }
+
+    .reveal-on-scroll,
+    [data-animate],
+    .reveal-fade-in,
+    .reveal-slide-left,
+    .reveal-slide-right,
+    .reveal-scale {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .urgent-badge-countdown,
+    .badge-status-aktif,
+    .match-score-badge-circle {
+        animation: none !important;
+    }
+}
+
+
+/* =========================================================================
+   7. PENGIRIMAN & TRANSAKSI (SHIPPING TRACKER)
+   ========================================================================= */
+.tracker-timeline {
+    position: relative;
+    padding: 20px 0;
+    margin: 10px 0;
+    width: 100%;
+}
+
+.tracker-timeline-bar {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.tracker-timeline-bar::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background-color: #e9ecef;
+    z-index: 1;
+    border-radius: 3px;
+}
+
+.tracker-progress-line {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    height: 5px;
+    background-color: var(--primary-forest);
+    z-index: 2;
+    border-radius: 3px;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tracker-node {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+}
+
+.tracker-icon-circle {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #fff;
+    border: 4px solid #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: #adb5bd;
+    margin-bottom: 12px;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.tracker-node-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #6c757d;
+    transition: color 0.4s ease;
+    line-height: 1.2;
+}
+
+/* Modifier: Completed */
+.tracker-node.completed .tracker-icon-circle {
+    background-color: var(--primary-forest);
+    border-color: var(--primary-forest);
+    color: #fff;
+}
+.tracker-node.completed .tracker-node-label {
+    color: var(--primary-forest);
+}
+
+/* Modifier: Active */
+.tracker-node.active .tracker-icon-circle {
+    background-color: #fff;
+    border-color: var(--primary-forest);
+    color: var(--primary-forest);
+    box-shadow: 0 0 0 6px rgba(46, 125, 50, 0.15);
+    animation: pulseActiveTracker 2s infinite;
+}
+.tracker-node.active .tracker-node-label {
+    color: var(--primary-dark);
+    font-weight: 800;
+}
+
+@keyframes pulseActiveTracker {
+    0% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.5); }
+    70% { box-shadow: 0 0 0 12px rgba(46, 125, 50, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0); }
+}
+
+/* Mobile Responsiveness for Tracker */
+@media (max-width: 768px) {
+    .tracker-timeline {
+        overflow-x: auto;
+        padding-bottom: 15px;
+        -webkit-overflow-scrolling: touch;
+    }
+    .tracker-timeline-bar {
+        min-width: 500px;
+    }
+}
+

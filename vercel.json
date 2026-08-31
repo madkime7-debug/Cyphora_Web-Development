@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "functions": {
+    "**/*.php": {
+      "runtime": "vercel-community/php@0.3.5"
+    }
+  },
+  "routes": [
+    {
+      "src": "/jodohtani/assets/(.*)",
+      "dest": "/assets/$1"
+    },
+    {
+      "src": "/jodohtani/uploads/(.*)",
+      "dest": "/uploads/$1"
+    },
+    {
+      "src": "/jodohtani/(.*)",
+      "dest": "/$1"
+    },
+    {
+      "src": "/assets/(.*)",
+      "dest": "/assets/$1"
+    },
+    {
+      "src": "/uploads/(.*)",
+      "dest": "/uploads/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
+    }
+  ]
+}
