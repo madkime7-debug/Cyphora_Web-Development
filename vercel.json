@@ -1,11 +1,12 @@
 {
   "version": 2,
   "cleanUrls": true,
-  "functions": {
-    "**/*.php": {
-      "runtime": "vercel-community/php@0.3.5"
+  "builds": [
+    {
+      "src": "**/*.php",
+      "use": "vercel-community/php@0.3.5"
     }
-  },
+  ],
   "routes": [
     {
       "src": "/jodohtani/assets/(.*)",
